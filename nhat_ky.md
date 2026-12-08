@@ -6,6 +6,7 @@ Mỗi lượt gửi yêu cầu cho agent (phần A, B, C) ghi một dòng; cột
 |---|---|---|---|---|---|---|---|
 | 1 | A | `8d45ef5` | Hỏi trước (Manual) | `src/filters.js` | tests 14, pass 7, fail 7 | Giữ | Diff chỉ thêm thân hàm `filterByStatus` trong `src/filters.js`; 3 test phần A qua, 2 test cũ của `overdue` và test render/tasks vẫn qua; thử `' Done '` ra T3, còn `undefined`, `null`, số đều ra đủ 6 việc; mảng gốc vẫn 6 việc và trả về mảng mới. |
 | 2 | B | `2363901` | Hỏi trước (Manual) | `src/report.js` | tests 14, pass 9, fail 5 | Giữ | Diff chỉ thêm thân hàm `countOverdueByAssignee` trong `src/report.js`; 2 test phần B qua, test phần A và test cũ vẫn qua; đã thử 00:00 và 23:59 ngày 07/12 cùng ra `{Nam: 2, 'Chưa giao': 1}`, 00:00 ngày 08/12 thêm Linh 1; now không hợp lệ ném đúng `Thời điểm không hợp lệ`; danh sách gốc không đổi. |
+| 3 | C | `03e61b1` | Hỏi trước (Manual) | `src/tasks.js` | tests 14, pass 12, fail 2 | Giữ | Diff chỉ thêm thân hàm `renameTask` trong `src/tasks.js`; 3 test phần C qua, phần A/B và test cũ vẫn qua; đã thử tiêu đề thừa khoảng trắng được trim, 60 ký tự nhận còn 61 ký tự báo `Tiêu đề tối đa 60 ký tự`, null/số/rỗng báo `Tiêu đề phải là chuỗi khác rỗng`, T9 báo `Không có việc T9`; danh sách gốc không đổi sau mọi lần gọi. |
 
 ## Yêu cầu đã gửi
 
@@ -30,5 +31,18 @@ Trong repo `todo-sprint`, chỉ sửa tệp `src/report.js`. Cài đặt hàm `c
 - Tên người bỏ khoảng trắng hai đầu; trống hoặc không có (`null`, chuỗi rỗng, không có trường `assignee`) thì ghi là `'Chưa giao'`.
 - Dùng đúng thời điểm `now` được truyền vào, cho kết quả đúng ở mọi múi giờ của máy. `now` không phải một ngày giờ hợp lệ thì ném lỗi `Error` với thông báo `Thời điểm không hợp lệ`.
 - Không đổi danh sách hay việc truyền vào, không sửa tệp nào khác, không cài thêm gói.
+
+Sau khi làm xong, chạy `npm test` và báo lại các tệp đã đổi.
+
+### Lượt 3
+
+Trong repo `todo-sprint`, chỉ sửa tệp `src/tasks.js`. Cài đặt hàm `renameTask(list, id, newTitle)`:
+
+- Trả danh sách mới, trong đó việc có mã `id` mang tiêu đề mới đã bỏ khoảng trắng hai đầu; các trường khác của việc đó và các việc khác giữ nguyên; danh sách gốc không đổi.
+- Ném lỗi `Error` với đúng thông báo:
+  - `newTitle` không phải chuỗi, hoặc rỗng sau khi bỏ khoảng trắng hai đầu: `Tiêu đề phải là chuỗi khác rỗng`.
+  - Dài hơn 60 ký tự sau khi bỏ khoảng trắng hai đầu: `Tiêu đề tối đa 60 ký tự`.
+  - Không có việc mã `id`: `Không có việc T9` (chữ `Không có việc`, một khoảng trắng, rồi mã).
+- Không sửa tệp nào khác, không cài thêm gói.
 
 Sau khi làm xong, chạy `npm test` và báo lại các tệp đã đổi.
