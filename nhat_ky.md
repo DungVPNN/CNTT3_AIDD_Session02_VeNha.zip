@@ -5,6 +5,7 @@ Mỗi lượt gửi yêu cầu cho agent (phần A, B, C) ghi một dòng; cột
 | Lượt | Phần | Commit trước khi giao | Chế độ | Tệp agent đổi | Kết quả npm test | Quyết định | Lý do và bằng chứng |
 |---|---|---|---|---|---|---|---|
 | 1 | A | `8d45ef5` | Hỏi trước (Manual) | `src/filters.js` | tests 14, pass 7, fail 7 | Giữ | Diff chỉ thêm thân hàm `filterByStatus` trong `src/filters.js`; 3 test phần A qua, 2 test cũ của `overdue` và test render/tasks vẫn qua; thử `' Done '` ra T3, còn `undefined`, `null`, số đều ra đủ 6 việc; mảng gốc vẫn 6 việc và trả về mảng mới. |
+| 2 | B | `2363901` | Hỏi trước (Manual) | `src/report.js` | tests 14, pass 9, fail 5 | Giữ | Diff chỉ thêm thân hàm `countOverdueByAssignee` trong `src/report.js`; 2 test phần B qua, test phần A và test cũ vẫn qua; đã thử 00:00 và 23:59 ngày 07/12 cùng ra `{Nam: 2, 'Chưa giao': 1}`, 00:00 ngày 08/12 thêm Linh 1; now không hợp lệ ném đúng `Thời điểm không hợp lệ`; danh sách gốc không đổi. |
 
 ## Yêu cầu đã gửi
 
@@ -16,5 +17,18 @@ Trong repo `todo-sprint`, chỉ sửa tệp `src/filters.js`. Cài đặt hàm `
 - `status` bỏ khoảng trắng hai đầu, không phân biệt chữ hoa chữ thường: `'all'` trả mọi việc, `'active'` trả việc chưa xong, `'done'` trả việc đã xong. Giá trị khác ba giá trị trên (kể cả không truyền, `null`, số) thì trả mọi việc, không báo lỗi.
 - Luôn trả một mảng mới, giữ nguyên thứ tự; không đổi danh sách hay việc truyền vào.
 - Không sửa tệp nào khác, không cài thêm gói.
+
+Sau khi làm xong, chạy `npm test` và báo lại các tệp đã đổi.
+
+### Lượt 2
+
+Trong repo `todo-sprint`, chỉ sửa tệp `src/report.js`. Cài đặt hàm `countOverdueByAssignee(tasks, now)`:
+
+- Trả một object: khóa là tên người phụ trách, giá trị là số việc quá hạn của người đó tại thời điểm `now`; chỉ có người có ít nhất 1 việc quá hạn, không ai thì trả `{}`.
+- Một việc đã xong khi và chỉ khi `done === true`; mọi giá trị khác là chưa xong.
+- Việc quá hạn là việc chưa xong và có hạn (`due`, dạng `YYYY-MM-DD`) trước ngày của `now` theo giờ máy. Việc có hạn đúng ngày hôm nay chưa quá hạn. Hạn trống (`null`, chuỗi rỗng, không có trường `due`) không tính.
+- Tên người bỏ khoảng trắng hai đầu; trống hoặc không có (`null`, chuỗi rỗng, không có trường `assignee`) thì ghi là `'Chưa giao'`.
+- Dùng đúng thời điểm `now` được truyền vào, cho kết quả đúng ở mọi múi giờ của máy. `now` không phải một ngày giờ hợp lệ thì ném lỗi `Error` với thông báo `Thời điểm không hợp lệ`.
+- Không đổi danh sách hay việc truyền vào, không sửa tệp nào khác, không cài thêm gói.
 
 Sau khi làm xong, chạy `npm test` và báo lại các tệp đã đổi.
